@@ -34,6 +34,10 @@ mongoose
     console.log(e);
   });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`connected at port ${PORT}`);
-});
+if (process.env.VERCEL) {
+  module.exports = app;
+} else {
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`connected at port ${PORT}`);
+  });
+}
